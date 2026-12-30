@@ -9,7 +9,7 @@ Thank you for helping look after our website. These rules keep it accurate, safe
 3. Make your change, and preview it locally (see the README).
 4. Open a **pull request** into `main`. Fill in the checklist in the template, and add screenshots on desktop and phone.
 5. A co-founder reviews it. Nothing is merged without their approval.
-6. After merging, a co-founder publishes the `site` folder to Netlify.
+6. After merging, a co-founder publishes the site to Netlify.
 
 Small fixes such as typos are welcome. For bigger changes, such as a new page or a redesign, open an **issue** first so we can agree the plan.
 

@@ -10,7 +10,7 @@
 - **Projects:** a new section introducing our six projects at a high level.
 - **Events and research:** Public Lecture 01 ("Rogue AI agents: hype or real risk?", 4 December 2026) added, with a link to the recording.
 - **About page:** "Where we are now" and the roadmap updated to show progress.
-- **Repository:** the site moved into this repository, under `site/`.
+- **Repository:** the site's files moved into this repository.
 
 ## 5 December 2026
 
