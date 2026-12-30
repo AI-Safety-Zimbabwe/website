@@ -1,0 +1,38 @@
+# Netlify configuration for the AI Safety Zimbabwe website.
+# The site is plain HTML: there is no build step, Netlify publishes this folder as it is.
+
+[build]
+  publish = "."
+
+# Basic security headers for every page
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Images and illustrations rarely change, so browsers may cache them for a week
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Short address for the volunteer application form
+[[redirects]]
+  from = "/volunteer"
+  to = "/volunteer.html"
+  status = 200
+
+# Short address for the volunteer role descriptions
+[[redirects]]
+  from = "/roles"
+  to = "/roles.html"
+  status = 200
+
+# Short address for the AI Safety Foundations interest page
+[[redirects]]
+  from = "/cohort"
+  to = "/cohort.html"
+  status = 200

@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Safety Zimbabwe</title>
+<meta name="description" content="AI Safety Zimbabwe (ASZ) is an emerging public-interest initiative building the community, knowledge and capabilities for Zimbabweans to understand, research and shape the safety of increasingly powerful AI systems.">
+<meta property="og:title" content="AI Safety Zimbabwe">
+<meta property="og:description" content="Building Zimbabwe's capacity for a safer AI future. Education, technical research, governance and community building for AI safety in Zimbabwe.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://aisafetyzimbabwe.org/">
+<meta property="og:image" content="https://aisafetyzimbabwe.org/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Safety Zimbabwe: building Zimbabwe's capacity for a safer AI future">
+<meta name="twitter:image" content="https://aisafetyzimbabwe.org/assets/og-image.png">
+<link rel="canonical" href="https://aisafetyzimbabwe.org/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1F2421">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"AI Safety Zimbabwe","alternateName":"ASZ","description":"Emerging public-interest AI safety research, education, governance and community-building initiative in Zimbabwe.","areaServed":["Zimbabwe","Southern Africa"],"slogan":"Building Zimbabwe's Capacity for a Safer AI Future."}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: navy research band opens each view; off-white reading surfaces below; a Great Zimbabwe chevron band marks section joins. */
+:root{
+  --bg:#F7F8F5; --surface:#FFFFFF; --surface-2:#EDF1EB; --ink:#1F2421; --muted:#56615A; --line:#DEE3DC;
+  --emerald:#1E7B45; --emerald-ink:#17663A; --on-emerald:#FFFFFF; --teal:#22B8A6; --gold:#E3A92B; --gold-ink:#8A5E0C; --red:#C8352B;
+  --band:#1F2421; --band-ink:#F4F6F2; --band-muted:#A7B0A9; --band-line:#39413C;
+  --focus:#22B8A6;
+  --f-display:"Bricolage Grotesque","Manrope",system-ui,sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --wrap:1180px; --r:12px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141816; --surface:#1B201D; --surface-2:#222824; --ink:#ECEFEA; --muted:#A3ADA6; --line:#313934;
+  --emerald:#2A9B5A; --emerald-ink:#5CCB8A; --on-emerald:#FFFFFF; --teal:#3CCBB9; --gold:#E8B648; --gold-ink:#EDC56A; --red:#E0574C;
+  --band:#0E1210; --band-ink:#F4F6F2; --band-muted:#A3ADA6; --band-line:#2A322D; --focus:#3CCBB9; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#141816; --surface:#1B201D; --surface-2:#222824; --ink:#ECEFEA; --muted:#A3ADA6; --line:#313934;
+  --emerald:#2A9B5A; --emerald-ink:#5CCB8A; --on-emerald:#FFFFFF; --teal:#3CCBB9; --gold:#E8B648; --gold-ink:#EDC56A; --red:#E0574C;
+  --band:#0E1210; --band-ink:#F4F6F2; --band-muted:#A3ADA6; --band-line:#2A322D; --focus:#3CCBB9; color-scheme:dark;}
+
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.12;text-wrap:balance;margin:0;font-weight:650;letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,5.4vw,4.1rem);font-weight:750;letter-spacing:-.025em}
+h2{font-size:clamp(1.7rem,3.2vw,2.45rem)}
+h3{font-size:1.22rem}
+p{margin:0}
+a{color:var(--emerald-ink);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 .74rem/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--emerald-ink)}
+.lede{font-size:1.14rem;color:var(--muted);max-width:62ch}
+.prose{max-width:66ch;display:grid;gap:1em}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;z-index:100}
+.skip:focus{left:16px}
+
+/* Header */
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.brand svg{flex:none}
+.brand b{font:700 1rem/1.1 var(--f-display);letter-spacing:-.01em;display:block}
+.brand span{font:500 .66rem/1.2 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nav{display:flex;gap:2px;align-items:center}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.88rem;padding:8px 10px;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--surface-2)}
+.nav a[aria-current="page"]{color:var(--emerald-ink);background:var(--surface-2)}
+.menu-btn{display:none;align-items:center;gap:8px;font:600 .9rem var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+@media (max-width:1120px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line);
+    padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+  .nav.open{display:flex}
+  .nav a{padding:12px;font-size:1rem}
+}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 .95rem/1 var(--f-body);padding:14px 20px;border-radius:10px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--emerald);color:var(--on-emerald)}
+.btn-primary:hover{background:var(--emerald-ink);color:var(--bg)}
+.btn-ghost{border-color:currentColor;color:inherit;background:transparent}
+.btn-quiet{background:var(--surface-2);color:var(--ink)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.arrow::after{content:"→";font-family:var(--f-body)}
+
+/* Bands & chevrons */
+.band{background:var(--band);color:var(--band-ink)}
+.band .eyebrow{color:var(--gold)}
+.band .lede{color:var(--band-muted)}
+.chev{display:block;width:100%;height:12px;color:var(--gold);opacity:.85}
+.chev.quiet{color:var(--line);opacity:1}
+
+/* Hero */
+.hero{padding-block:clamp(48px,7vw,88px) clamp(40px,6vw,72px)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero-grid > *{min-width:0}
+.hero h1{max-width:13ch}
+.hero .lede{margin-top:20px}
+.hero .btn-row{margin-top:32px}
+.hero .btn-ghost{color:var(--band-ink)}
+.stage{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.stage .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 25%,transparent)}
+.net-panel{position:relative;border:1px solid var(--band-line);border-radius:16px;overflow:hidden;aspect-ratio:1/1;max-width:100%;background:color-mix(in srgb,var(--band) 85%,var(--teal) 15%)}
+.net-panel canvas{display:block;width:100%;height:100%;opacity:.7}
+.net-panel .engraving{position:absolute;left:50%;top:5%;height:72%;width:auto;max-width:none;transform:translateX(-50%);pointer-events:none}
+.illo{margin:0;display:grid;gap:10px}
+.illo img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#EEF2EC}
+.illo figcaption{font:500 .72rem/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.illo-wide{margin-bottom:36px}
+.wall{height:69px;background-image:url("/assets/asz-wall-tile.svg");background-repeat:repeat;background-size:240px 34.5px}
+.net-facts{position:absolute;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--band-line);border:1px solid var(--band-line);border-radius:10px;overflow:hidden}
+.net-facts div{background:var(--band);padding:12px}
+.net-facts b{display:block;font:700 1.35rem/1 var(--f-display);color:var(--band-ink);font-variant-numeric:tabular-nums}
+.net-facts span{font:500 .68rem/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--band-muted)}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.net-panel{aspect-ratio:4/3}.net-panel .engraving{top:4%;height:62%}}
+@media (max-width:420px){.net-facts span{font-size:.6rem}}
+
+/* Page header for inner views */
+.page-head{padding-block:clamp(44px,6vw,72px) clamp(36px,5vw,56px)}
+.page-head h1{font-size:clamp(2.1rem,4.6vw,3.4rem);max-width:18ch;margin-top:12px}
+.page-head .lede{margin-top:16px}
+
+/* Sections */
+.sec{padding-block:clamp(56px,8vw,96px)}
+.sec + .sec:not(.alt){padding-top:0}
+.sec.alt{background:var(--surface-2)}
+.sec.alt + .sec{padding-top:clamp(56px,8vw,96px)}
+.sec.alt + .sec.alt{padding-top:0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head > div{display:grid;gap:12px;min-width:0}
+.sec-head .lede{font-size:1.05rem}
+
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px)}
+.split > *{min-width:0}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+
+.proposition{font:600 clamp(1.25rem,2.3vw,1.6rem)/1.35 var(--f-display);border-left:3px solid var(--gold);padding-left:20px;max-width:34ch;text-wrap:balance}
+
+.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 40px}
+.reasons > div{display:grid;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.reasons h3{font-size:1.08rem}
+@media (max-width:640px){.reasons{grid-template-columns:1fr}}
+
+/* Cards / grids */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-3 > *{min-width:0}
+@media (max-width:980px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.grid-3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px}
+.pillar .ico{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--surface-2);color:var(--emerald-ink)}
+.pillar .ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pillar .num{font:500 .72rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pillar-top{display:flex;justify-content:space-between;align-items:center}
+.pillar p{color:var(--muted);font-size:.95rem}
+.pillar details{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.pillar summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--emerald-ink);list-style:none;display:flex;justify-content:space-between}
+.pillar summary::-webkit-details-marker{display:none}
+.pillar summary::after{content:"+";font-family:var(--f-mono)}
+.pillar details[open] summary::after{content:"−"}
+.pillar ul{margin:12px 0 0;padding-left:18px;font-size:.92rem;display:grid;gap:4px}
+.flag{font-size:.88rem;background:var(--surface-2);border-radius:8px;padding:10px 12px;margin-top:12px}
+.flag b{display:block;font:500 .68rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+
+/* Status pills */
+.pill{display:inline-flex;align-items:center;gap:7px;font:500 .7rem/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--surface);white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot,var(--muted))}
+.s-planned{--dot:var(--muted)}
+.s-preparation{--dot:var(--gold)}
+.s-development{--dot:var(--teal)}
+.s-proposed::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--muted)}
+.s-open{--dot:var(--emerald)}
+.s-ongoing{--dot:var(--emerald)}
+.s-completed{--dot:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Programme directory */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{font:600 .85rem var(--f-body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dir{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.dir-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) 170px;gap:20px;padding:22px 24px;border-top:1px solid var(--line);align-items:start}
+.dir-row:first-child{border-top:0}
+.dir-row h3{font-size:1.08rem}
+.dir-row .meta{font:500 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.dir-row p{color:var(--muted);font-size:.95rem}
+.dir-row .st{justify-self:end}
+@media (max-width:760px){.dir-row{grid-template-columns:1fr;gap:10px}.dir-row .st{justify-self:start;order:-1}}
+.prog-card .pill{align-self:flex-start}
+.prog-card p{color:var(--muted);font-size:.95rem}
+.prog-card .meta{margin-top:auto;font:500 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:8px}
+
+/* Notes */
+.note{display:flex;gap:12px;align-items:flex-start;font-size:.9rem;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:14px 16px;max-width:80ch}
+.note svg{flex:none;margin-top:3px;color:var(--gold-ink)}
+
+/* Research */
+.empty{border:1px dashed var(--line);border-radius:var(--r);padding:clamp(28px,5vw,48px);display:grid;gap:12px;justify-items:start;background:var(--surface)}
+.empty h3{font-size:1.3rem}
+.empty p{max-width:58ch;color:var(--muted)}
+.plan-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.plan-list li{font-size:.86rem;padding:6px 12px;border-radius:999px;background:var(--surface-2)}
+
+/* Team */
+.team-core{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.team-core > *{min-width:0}
+@media (max-width:980px){.team-core{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.team-core{grid-template-columns:1fr}}
+.person{display:flex;flex-direction:column;gap:12px}
+.person-top{display:flex;gap:14px;align-items:center}
+.avatar{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 1.15rem var(--f-display);color:var(--band-ink);background:var(--band);position:relative;overflow:hidden}
+.avatar::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:repeating-linear-gradient(135deg,var(--gold) 0 4px,transparent 4px 8px)}
+.person h3{font-size:1.12rem}
+.person .role{font-size:.85rem;color:var(--muted);line-height:1.4;margin-top:3px}
+.person .bio{font-size:.95rem}
+.person ul{margin:0;padding-left:18px;font-size:.9rem;color:var(--muted);display:grid;gap:2px}
+.tag{font:500 .66rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink)}
+.team-tbc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.team-tbc > *{min-width:0}
+@media (max-width:980px){.team-tbc{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.team-tbc{grid-template-columns:1fr}}
+.team-tbc .card{padding:18px;gap:10px}
+.team-tbc .avatar{width:44px;height:44px;font-size:1rem}
+.team-tbc p{font-size:.88rem;color:var(--muted)}
+
+/* Partners */
+.collab{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}
+.collab > *{min-width:0}
+@media (max-width:860px){.collab{grid-template-columns:1fr}}
+.org-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.org-list li{font-size:.9rem;font-weight:600;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+
+/* Events, roadmap */
+.events{display:grid;gap:12px}
+.event{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.event .when{font:500 .78rem/1.35 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--gold-ink)}
+.event p{color:var(--muted);font-size:.93rem;margin-top:4px}
+@media (max-width:720px){.event{grid-template-columns:1fr;gap:8px}.event .pill{justify-self:start}}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.roadmap > div{padding:22px;border-left:1px solid var(--line);display:grid;gap:10px;align-content:start;min-width:0}
+.roadmap > div:first-child{border-left:0}
+.roadmap .ph{font:500 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--emerald-ink)}
+.roadmap h3{font-size:1.05rem}
+.roadmap .when{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.roadmap ul{margin:0;padding-left:18px;font-size:.9rem;display:grid;gap:4px}
+@media (max-width:980px){.roadmap{grid-template-columns:1fr 1fr}.roadmap > div:nth-child(3){border-left:0}.roadmap > div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:560px){.roadmap{grid-template-columns:1fr}.roadmap > div{border-left:0}.roadmap > div + div{border-top:1px solid var(--line)}}
+
+/* Values, community */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 32px}
+.values > div{display:grid;gap:6px;min-width:0}
+.values h3{font-size:1.02rem;display:flex;gap:10px;align-items:center}
+.values h3::before{content:"";width:10px;height:10px;background:var(--teal);transform:rotate(45deg);flex:none}
+.values p{color:var(--muted);font-size:.93rem}
+@media (max-width:860px){.values{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.values{grid-template-columns:1fr}}
+.who{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.who li{font-size:.9rem;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.not-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:8px}
+
+/* Invitation band */
+.invite{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(48px,7vw,80px)}
+.invite > *{min-width:0}
+.invite h2{color:var(--band-ink)}
+.invite .lede{margin-top:14px}
+.invite .btn-ghost{color:var(--band-ink)}
+.invite ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.invite li{display:flex;gap:10px;color:var(--band-ink);font-weight:600}
+.invite li::before{content:"";width:8px;height:8px;margin-top:9px;background:var(--gold);transform:rotate(45deg);flex:none}
+@media (max-width:860px){.invite{grid-template-columns:1fr}}
+
+/* Pathways */
+.pathway h3{font-size:1.1rem}
+.pathway p{color:var(--muted);font-size:.94rem}
+.pathway .btn{margin-top:auto;align-self:flex-start;padding:11px 16px;font-size:.88rem}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.roles > div{min-width:0;display:grid;gap:10px;align-content:start;padding-top:14px;border-top:2px solid var(--emerald)}
+.roles h3{font-size:1rem}
+.roles ul{margin:0;padding-left:18px;font-size:.92rem;color:var(--muted);display:grid;gap:3px}
+@media (max-width:980px){.roles{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.roles{grid-template-columns:1fr}}
+
+/* Forms */
+.form{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px);display:grid;gap:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid > *{min-width:0}
+.form-grid .full{grid-column:1/-1}
+@media (max-width:620px){.form-grid{grid-template-columns:1fr}}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;font-size:.88rem}
+.field .hint{font-size:.8rem;color:var(--muted);font-weight:500}
+input[type=text],input[type=email],select,textarea{width:100%;font:500 .95rem var(--f-body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:11px 12px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 25%,transparent)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
+.check input{margin-top:4px;accent-color:var(--emerald);width:16px;height:16px;flex:none}
+.preview-tag{display:inline-flex;gap:8px;align-items:center;font:500 .68rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:6px;padding:5px 8px;justify-self:start}
+.form-result{border:1.5px solid var(--gold);border-radius:10px;padding:16px;display:grid;gap:10px;background:color-mix(in srgb,var(--gold) 8%,var(--surface))}
+.form-result h4{font:700 1rem var(--f-body)}
+.form-result p{font-size:.9rem;color:var(--muted)}
+.form-result pre{margin:0;font:400 .82rem/1.5 var(--f-mono);white-space:pre-wrap;word-break:break-word;background:var(--bg);border-radius:8px;padding:12px;max-height:220px;overflow:auto}
+.form-result .btn{justify-self:start;padding:9px 14px;font-size:.85rem}
+
+/* Newsletter + footer */
+.newsletter{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(40px,6vw,64px)}
+.newsletter > *{min-width:0}
+.nl-form{display:grid;gap:10px}
+.nl-row{display:flex;gap:10px;flex-wrap:wrap}
+.nl-row input{flex:1 1 220px;background:var(--band);color:var(--band-ink);border-color:var(--band-line)}
+.nl-row input::placeholder{color:var(--band-muted)}
+.newsletter .form-result{background:var(--band);color:var(--band-ink)}
+.newsletter .form-result p{color:var(--band-muted)}
+.newsletter .form-result pre{display:none}
+@media (max-width:860px){.newsletter{grid-template-columns:1fr}}
+.foot{border-top:1px solid var(--band-line);padding-block:36px 44px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:32px;font-size:.9rem;color:var(--band-muted)}
+.foot span{overflow-wrap:anywhere}
+.contact-list{margin:0;display:grid;gap:12px}
+.contact-list > div{display:grid;gap:2px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.contact-list dt{font:500 .7rem/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.contact-list dd{margin:0;font-weight:700;font-size:1.02rem;overflow-wrap:anywhere}
+.copyable{user-select:all}
+.foot > *{min-width:0}
+.foot h4{font:500 .7rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--band-ink);margin-bottom:12px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.foot a{color:var(--band-ink);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+@media (max-width:760px){.foot{grid-template-columns:1fr}}
+.foot-base{border-top:1px solid var(--band-line);padding-block:18px 28px;font-size:.8rem;color:var(--band-muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}.btn:hover{transform:none}}
+
+/* base resets (provided by the preview host before; needed on Netlify) */
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.form-result.ok{border-color:var(--emerald);background:color-mix(in srgb,var(--emerald) 8%,var(--surface))}
+.form-result.err{border-color:var(--red,#C8352B)}
+.form-privacy{font-size:.8rem;color:var(--muted);margin:0}
+.newsletter .form-privacy{color:var(--band-muted)}
+button[disabled]{opacity:.7;cursor:progress}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="chevp" width="20" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 11 L10 2 L20 11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#home" aria-label="AI Safety Zimbabwe home">
+      <svg width="38" height="42" viewBox="8 2 98 110" aria-hidden="true">
+        <path d="M101.0 94.5C101.4 96.8 103.3 100.5 100.7 102.2C98.2 104.0 87.0 106.9 81.4 108.0C75.8 109.1 63.9 110.1 57.6 110.4C51.3 110.7 38.3 111.0 33.0 110.3C27.6 109.6 19.0 106.7 16.4 105.0C13.8 103.4 13.4 100.3 13.0 97.9C12.7 95.6 11.2 89.6 13.6 87.0C15.9 84.4 25.4 79.2 30.9 77.9C36.4 76.6 49.7 77.5 56.2 77.3C62.8 77.0 76.0 75.2 81.3 76.1C86.6 77.1 94.5 82.0 97.0 84.4C99.6 86.8 100.5 92.2 101.0 94.5Z" fill="var(--ink)"/>
+        <path d="M94.8 65.0C94.5 67.0 93.3 70.7 91.5 72.4C89.7 74.2 84.3 77.6 80.8 78.2C77.4 78.9 68.8 77.8 64.8 77.4C60.8 77.0 53.5 76.5 50.0 75.5C46.4 74.5 38.9 71.6 37.3 69.8C35.7 68.0 37.4 63.7 37.8 61.6C38.2 59.6 38.7 55.8 40.5 54.1C42.3 52.4 47.8 49.1 51.3 48.5C54.8 47.8 63.2 48.8 67.2 49.2C71.2 49.5 78.4 50.2 81.9 51.2C85.3 52.2 92.2 55.2 93.9 56.9C95.6 58.7 95.1 63.0 94.8 65.0Z" fill="var(--emerald)"/>
+        <path d="M74.2 36.0C74.7 37.6 76.1 41.0 75.0 42.4C74.0 43.9 68.7 46.4 66.1 47.2C63.5 48.1 58.0 48.7 55.0 49.1C51.9 49.5 45.5 50.7 42.8 50.3C40.1 49.9 35.8 47.3 34.4 45.9C33.0 44.6 32.6 41.7 32.2 40.1C31.8 38.5 30.2 35.3 31.2 33.8C32.2 32.4 37.4 29.8 39.9 28.9C42.5 28.1 48.0 27.3 51.0 26.9C54.0 26.6 60.4 25.6 63.1 26.0C65.8 26.4 70.4 28.8 71.8 30.2C73.3 31.5 73.8 34.5 74.2 36.0Z" fill="var(--teal)"/>
+        <line x1="60" y1="22" x2="60" y2="11" stroke="var(--gold)" stroke-width="2.6" stroke-dasharray="0.1 5" stroke-linecap="round"/>
+        <circle cx="60" cy="7" r="4.6" fill="var(--red)"/>
+        <circle cx="60" cy="77" r="4.6" fill="var(--gold)" stroke="var(--bg)" stroke-width="2"/>
+        <circle cx="60" cy="48.5" r="4.6" fill="var(--gold)" stroke="var(--bg)" stroke-width="2"/>
+      </svg>
+      <div><b>AI Safety Zimbabwe</b><span>ASZ · Building since 2026</span></div>
+    </a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#work">Our Work</a>
+      <a href="#programmes">Programmes</a>
+      <a href="#research">Research &amp; Insights</a>
+      <a href="#community">Community</a>
+      <a href="#get-involved">Get Involved</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<section data-view="home">
+  <div class="band">
+    <div class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <div class="stage"><span class="dot" aria-hidden="true"></span><span class="eyebrow">Now building · 70 volunteers in 19 countries</span></div>
+          <h1 tabindex="-1">Building Zimbabwe's AI Safety Future</h1>
+          <p class="lede">Building the knowledge, technical capabilities, research community and institutional partnerships needed to navigate the risks of increasingly powerful artificial intelligence.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary arrow" href="#get-involved">Join the Community</a>
+            <a class="btn btn-ghost" href="#work">Explore Our Work</a>
+          </div>
+        </div>
+        <div class="net-panel">
+          <canvas id="net" aria-hidden="true"></canvas>
+          <img class="engraving" src="/assets/asz-engraving-dark.svg" alt="Engraved illustration of three balancing granite rocks aligned on a vertical axis" width="600" height="620">
+          <div class="net-facts">
+            <div><b>70</b><span>Volunteers</span></div>
+            <div><b>19</b><span>Countries</span></div>
+            <div><b>6</b><span>Projects underway</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wall" aria-hidden="true"></div>
+    <svg class="chev" aria-hidden="true"><rect width="100%" height="100%" fill="url(#chevp)"/></svg>
+  </div>
+
+  <div class="sec">
+    <div class="wrap split">
+      <div style="display:grid;gap:22px;align-content:start">
+        <div style="display:grid;gap:14px"><span class="eyebrow">Who we are</span>
+        <h2>A public-interest initiative for AI safety in Zimbabwe</h2></div>
+        <figure class="illo"><img src="/assets/asz-illo-kopje.svg" alt="Engraved illustration of a granite kopje at sunrise, with three balancing rocks aligned on a vertical axis and msasa trees" width="1200" height="675" loading="lazy"><figcaption>Granite kopje, balancing rocks and msasa trees</figcaption></figure>
+      </div>
+      <div class="prose">
+        <p>AI Safety Zimbabwe (ASZ) is an emerging public-interest initiative dedicated to advancing the understanding, research, governance and technical practice of artificial intelligence safety in Zimbabwe.</p>
+        <p class="muted">We are developing a community of researchers, technologists, students, policymakers, professionals and institutions who can understand and address the risks of increasingly powerful AI systems. Our work connects Zimbabwe's technological, economic and institutional realities with global developments in alignment, frontier AI governance and catastrophic risk reduction.</p>
+        <p class="proposition">Zimbabwe deserves a place in the global AI safety research and governance community, and that participation begins with building local knowledge, talent and institutional capacity.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Why AI safety matters</span><h2>Capability is moving faster than the capacity to govern it</h2></div></div>
+      <div class="reasons">
+        <div><h3>AI is advancing rapidly</h3><p class="muted">Advanced AI has significant implications for economies, institutions, public services, employment, security and society, in Zimbabwe as everywhere else.</p></div>
+        <div><h3>The risks are serious</h3><p class="muted">Alongside real opportunity come problems of reliability, misuse, loss of human control, cybersecurity, systemic vulnerability and potentially catastrophic outcomes from advanced systems.</p></div>
+        <div><h3>Access to the field is limited</h3><p class="muted">Many students, professionals and institutions in Zimbabwe have little access to structured AI safety education, research mentorship or technical training. ASZ aims to help close this gap.</p></div>
+        <div><h3>Participation, not only adoption</h3><p class="muted">Zimbabwe should not only consume AI built elsewhere. Zimbabweans should help understand, evaluate, govern and shape how advanced AI systems are developed.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Our projects · January to June 2027</span><h2>What our teams are working on</h2><p class="lede">Six volunteer teams are each working towards one public output. We'll share findings as they are ready.</p></div>
+        <a class="btn btn-quiet arrow" href="#work">Our Work</a>
+      </div>
+      <div class="grid-3 projects-list"></div>
+    </div>
+  </div>
+
+  <div class="sec alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Our work</span><h2>Six interconnected programme areas</h2></div>
+        <a class="btn btn-quiet arrow" href="#work">See all six in detail</a>
+      </div>
+      <div class="grid-3" id="home-pillars"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Featured programmes</span><h2>What we are preparing first</h2></div>
+        <a class="btn btn-quiet arrow" href="#programmes">Programme directory</a>
+      </div>
+      <div class="grid-3" id="home-programmes"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Research &amp; insights</span><h2>Latest publications</h2></div>
+        <a class="btn btn-quiet arrow" href="#research">Research &amp; Insights</a>
+      </div>
+      <div class="home-feed"></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <svg class="chev" aria-hidden="true"><rect width="100%" height="100%" fill="url(#chevp)"/></svg>
+    <div class="wrap invite">
+      <div>
+        <span class="eyebrow">Join the ASZ community</span>
+        <h2 style="margin-top:12px">An open, growing ecosystem, not a closed committee</h2>
+        <p class="lede">Students, developers, researchers, lawyers, educators and organisers all have a part to play. We're recruiting volunteers for new roles, with rolling applications: apply by 10 January 2027 for our first review.</p>
+        <div class="btn-row" style="margin-top:26px">
+          <a class="btn btn-primary arrow" href="/volunteer">Apply to volunteer</a>
+          <a class="btn btn-ghost" href="#get-involved">Other ways to get involved</a>
+        </div>
+      </div>
+      <ul>
+        <li>Learning cohorts and reading groups</li>
+        <li>Technical AI safety community</li>
+        <li>Student-led campus chapters</li>
+        <li>Volunteer and mentor roles</li>
+        <li>Writing for ASZ publications</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Partnerships &amp; collaboration</span><h2>Locally grounded, globally connected</h2></div></div>
+      <div class="collab partners-block"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Events</span><h2>Lectures and sessions</h2></div></div>
+      <div class="events events-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section data-view="about" hidden>
+  <div class="band">
+    <div class="wrap page-head">
+      <span class="eyebrow">About ASZ</span>
+      <h1 tabindex="-1">Building Zimbabwe's capacity for a safer AI future</h1>
+      <p class="lede">Locally grounded. Globally connected. Committed to AI safety.</p>
+    </div>
+    <svg class="chev" aria-hidden="true"><rect width="100%" height="100%" fill="url(#chevp)"/></svg>
+  </div>
+
+  <div class="sec">
+    <div class="wrap split">
+      <div style="display:grid;gap:14px;align-content:start"><span class="eyebrow">Our story</span><h2>Where we are now</h2></div>
+      <div class="prose">
+        <p>AI Safety Zimbabwe was started by a small volunteer founding team working across law, information systems research, technology and community engagement. We share a conviction that Zimbabwe needs to take part in global AI safety conversations while also addressing the practical challenges of responsible AI adoption in resource-constrained environments.</p>
+        <p class="muted">Since launching in November 2026, we have held our first public lecture, on rogue AI agents, in Harare, and brought together a volunteer team of about 70 people in 19 countries. In January 2027 every volunteer takes our Foundations course in AI safety, and six project teams begin work. We are building the partnerships needed to run public learning cohorts and student chapters. Work on this site that is still to come is marked as planned, in preparation or proposed.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec alt">
+    <div class="wrap">
+      <div class="grid-3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+        <div class="card"><span class="eyebrow">Vision</span><p style="font:600 1.2rem/1.45 var(--f-display)">A Zimbabwe with the knowledge, institutions and technical capabilities to shape a future in which advanced artificial intelligence is safe, beneficial and aligned with human wellbeing.</p></div>
+        <div class="card"><span class="eyebrow">Mission</span><p style="font:600 1.2rem/1.45 var(--f-display)">To cultivate Zimbabwe's AI safety ecosystem through education, technical capacity building, research, community development and collaboration with regional and international AI safety organisations.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap split">
+      <div style="display:grid;gap:22px;align-content:start">
+        <div style="display:grid;gap:14px"><span class="eyebrow">Why Zimbabwe needs AI safety</span><h2>Safety capability should grow alongside adoption</h2></div>
+        <figure class="illo"><img src="/assets/asz-illo-great-zimbabwe.svg" alt="Engraved illustration of the conical tower and coursed dry-stone wall of the Great Enclosure at Great Zimbabwe, with its chevron frieze" width="1200" height="800" loading="lazy"><figcaption>Great Zimbabwe: the conical tower and Great Enclosure</figcaption></figure>
+      </div>
+      <div class="prose">
+        <p>Zimbabwe's growing interest in digital transformation and AI adoption, including the direction set by the National AI Strategy, creates an opportunity to develop safety capabilities alongside technological advancement rather than after it.</p>
+        <p class="muted">Today, few Zimbabweans have access to structured AI safety education, research mentorship or technical training. ASZ exists to build that access, so that Zimbabweans can contribute to AI safety locally, regionally and internationally.</p>
+        <div class="not-box">
+          <span class="eyebrow">What ASZ is not</span>
+          <p class="muted small">ASZ contributes research, public education and policy discussion. It is not a government regulator or a certification authority, and does not audit or certify AI systems.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Strategic priorities</span><h2>Our six programme areas</h2></div><a class="btn btn-quiet arrow" href="#work">Our Work</a></div>
+      <div class="grid-3" id="about-pillars"></div>
+    </div>
+  </div>
+
+
+  <div class="sec alt">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Values</span><h2>How we intend to work</h2></div></div>
+      <div class="values">
+        <div><h3>Scientific seriousness</h3><p>We treat frontier AI risk as a technical and empirical question and hold our own claims to that standard.</p></div>
+        <div><h3>Public interest</h3><p>Our work serves Zimbabwean society broadly, not a single company, sector or political interest.</p></div>
+        <div><h3>Technical competence</h3><p>We build real skills in evaluation, alignment and governance, not only awareness.</p></div>
+        <div><h3>Intellectual curiosity</h3><p>We read widely, question assumptions and stay open to being wrong.</p></div>
+        <div><h3>Community and inclusion</h3><p>We welcome people from every discipline, institution and part of the country.</p></div>
+        <div><h3>African participation</h3><p>We contribute African perspectives and talent to a global field that needs them.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" style="padding-top:clamp(56px,8vw,96px)">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Roadmap · Indicative</span><h2>Our first twelve months</h2><p class="lede">Where we are, and what we intend next. Later phases are plans, not promises.</p></div></div>
+      <div class="roadmap" id="roadmap"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OUR WORK ================= -->
+<section data-view="work" hidden>
+  <div class="band">
+    <div class="wrap page-head">
+      <span class="eyebrow">Our work</span>
+      <h1 tabindex="-1">Six interconnected programme areas</h1>
+      <p class="lede">From first introductions to AI safety through to technical research and governance, each area builds on the others. Open any card to see the activities it covers.</p>
+    </div>
+    <svg class="chev" aria-hidden="true"><rect width="100%" height="100%" fill="url(#chevp)"/></svg>
+  </div>
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Our projects · January to June 2027</span><h2>Six projects underway</h2><p class="lede">Each project is run by a volunteer team with a lead and a co-lead, and works towards one public output by mid-2027. We'll share findings once they have been reviewed, and we share sensitive material only responsibly.</p></div></div>
+      <div class="grid-3 projects-list"></div>
+    </div>
+  </div>
+  <div class="sec alt">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Programme areas</span><h2>The six areas our work builds on</h2></div></div>
+      <div class="grid-3" id="work-pillars"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROGRAMMES ================= -->
+<section data-view="programmes" hidden>
+  <div class="band">
+    <div class="wrap page-head">
+      <span class="eyebrow">Programmes</span>
+      <h1 tabindex="-1">Programme directory</h1>
+      <p class="lede">Every programme shows its current status. None is open for applications yet. Register your interest and we'll contact you when registration opens.</p>
+    </div>
+    <svg class="chev" aria-hidden="true"><rect width="100%" height="100%" fill="url(#chevp)"/></svg>
+  </div>
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Status key</span><div class="legend" id="legend"></div></div>
+      </div>
+      <div class="filters" id="prog-filters" role="group" aria-label="Filter programmes by status"></div>
+      <div class="dir" id="prog-list"></div>
+      <div style="margin-top:28px" class="btn-row">
+        <a class="btn btn-primary arrow" href="#get-involved">Register your interest</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section data-view="research" hidden>
+  <div class="band">
+    <div class="wrap page-head">
+      <span class="eyebrow">Research &amp; insights</span>
+      <h1 tabindex="-1">A Zimbabwean voice in AI safety research</h1>
+      <p class="lede">Explainers, policy commentary, technical reports and reflections from our community. We publish on Substack, and new pieces appear here as they go out.</p>
+    </div>
+    <svg class="chev" aria-hidden="true"><rect width="100%" height="100%" fill="url(#chevp)"/></svg>
+  </div>
+  <div class="sec">
+    <div class="wrap">
+      <figure class="illo illo-wide"><img src="/assets/asz-illo-granite-network.svg" alt="Engraved granite texture with a network of teal and gold nodes rising across it" width="1600" height="600" loading="lazy"></figure>
+      <div class="filters" id="research-filters" role="group" aria-label="Filter by category"></div>
+      <div id="research-feed"></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="wrap split">
+      <div style="display:grid;gap:14px;align-content:start"><span class="eyebrow">What we plan to publish</span><h2>Formats we are preparing</h2></div>
+      <div style="display:grid;gap:22px">
+        <ul class="plan-list">
+          <li>Research reflections</li><li>AI safety explainers</li><li>Policy commentaries</li><li>Technical project reports</li><li>Fellowship reflections</li><li>Student research articles</li><li>Interviews with researchers and practitioners</li><li>Reviews of international AI safety research</li><li>Zimbabwe-specific AI safety analysis</li>
+        </ul>
+        <p class="muted">Want to write for ASZ? We are looking for writers, editors and researchers to contribute the first pieces.</p>
+        <div><a class="btn btn-primary arrow" href="#get-involved" data-pathway="Contribute Research">Contribute research</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMUNITY ================= -->
+<section data-view="community" hidden>
+  <div class="band">
+    <div class="wrap page-head">
+      <span class="eyebrow">Community</span>
+      <h1 tabindex="-1">A distributed network of learners, researchers and organisers</h1>
+      <p class="lede">ASZ is building communities across Zimbabwe's universities, colleges, innovation hubs and professions. Here is what we are preparing.</p>
+    </div>
+    <svg class="chev" aria-hidden="true"><rect width="100%" height="100%" fill="url(#chevp)"/></svg>
+  </div>
+  <div class="sec">
+    <div class="wrap">
+      <figure class="illo illo-wide"><img src="/assets/asz-illo-gathering.svg" alt="Engraved illustration of a circle of stones beneath a large shade tree, linked by a network of lines to a shared centre" width="1200" height="800" loading="lazy"><figcaption>A gathering circle: many disciplines, one shared centre</figcaption></figure>
+      <div class="grid-3" id="community-grid"></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="wrap split">
+      <div style="display:grid;gap:14px;align-content:start"><span class="eyebrow">Who can get involved</span><h2>You don't need to be an AI researcher</h2><p class="muted">AI safety needs technical, legal, social and organisational skills. We welcome interest from:</p></div>
+      <div style="display:grid;gap:24px">
+        <ul class="who">
+          <li>University and college students</li><li>Software developers</li><li>Data scientists</li><li>Machine learning engineers</li><li>Cybersecurity professionals</li><li>Researchers</li><li>Lawyers and policy specialists</li><li>Economists and social scientists</li><li>Educators</li><li>Community organisers</li><li>Communications professionals</li><li>Designers</li><li>Programme coordinators</li><li>Research mentors</li><li>Institutional partners</li>
+        </ul>
+        <div><a class="btn btn-primary arrow" href="#get-involved">Find your pathway</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GET INVOLVED ================= -->
+<section data-view="get-involved" hidden>
+  <div class="band">
+    <div class="wrap page-head">
+      <span class="eyebrow">Get involved</span>
+      <h1 tabindex="-1">Help build Zimbabwe's AI safety community</h1>
+      <p class="lede">We're recruiting volunteers for new roles now. For learning cohorts, mentoring, research and partnerships, choose a pathway below and register your interest.</p>
+      <div class="btn-row" style="margin-top:24px">
+        <a class="btn btn-primary arrow" href="/volunteer">Apply to volunteer</a>
+        <a class="btn btn-ghost" href="/roles">See the roles</a>
+        <span style="align-self:center;font:500 .8rem/1.3 var(--f-mono);letter-spacing:.06em;color:var(--band-muted)">Rolling applications · first review 10 January 2027</span>
+      </div>
+    </div>
+    <svg class="chev" aria-hidden="true"><rect width="100%" height="100%" fill="url(#chevp)"/></svg>
+  </div>
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Pathways</span><h2>Six ways in</h2></div></div>
+      <div class="grid-3" id="pathways"></div>
+    </div>
+  </div>
+
+  <div class="sec alt">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Volunteer opportunities</span><h2>Roles we are recruiting for</h2><p class="lede">All roles are unpaid volunteer roles, mostly remote and open to people anywhere in the world. Applications are rolling: apply by 10 January 2027 to be part of our first review.</p></div><a class="btn btn-quiet arrow" href="/roles">See all roles</a></div>
+      <div class="roles">
+        <div><h3>Priority roles</h3><ul><li><a href="/roles#operations-colead">Operations Co-lead: systems and programmes</a></li><li><a href="/roles#engineering">Engineering and Infrastructure</a></li><li><a href="/roles#language-reviewers">Shona and Ndebele Language Reviewers</a></li></ul></div>
+        <div><h3>Also open</h3><ul><li><a href="/roles#partnerships-grants">Partnerships and Grants</a></li><li><a href="/roles#writer-designer">Writer, Editor or Designer</a></li><li><a href="/roles#legal-governance">Legal and Governance</a></li><li><a href="/roles#campus-organiser">Campus Chapter Organiser</a></li><li><a href="/roles#advisor-mentor">Advisor or Mentor</a></li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec alt" style="padding-top:0">
+    <div class="wrap split">
+      <div style="display:grid;gap:14px;align-content:start">
+        <span class="eyebrow">Expression of interest</span>
+        <h2>Register your interest</h2>
+        <p class="muted">Tell us a little about yourself and how you'd like to contribute. It takes about two minutes.</p>
+        <p class="note" style="display:block"><b style="color:var(--ink)">Applying for a volunteer role?</b> This short form only registers interest. To be considered for a volunteer role, use the <a href="/volunteer">full volunteer application</a> (about ten minutes, rolling applications).</p>
+        <p class="note" style="display:block"><b style="color:var(--ink)">Want to join the AI Safety Foundations course?</b> <a href="/cohort">Register your interest in the first cohort</a>.</p>
+      </div>
+      <form class="form" id="interest-form" name="interest" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field" data-proto="interest" novalidate>
+        <input type="hidden" name="form-name" value="interest">
+        <p class="hp" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="form-grid">
+          <div class="field"><label for="ei-name">Full name</label><input type="text" id="ei-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="ei-email">Email</label><input type="email" id="ei-email" name="email" autocomplete="email" required></div>
+          <div class="field"><label for="ei-path">Pathway</label>
+            <select id="ei-path" name="pathway" required>
+              <option value="">Choose a pathway</option>
+              <option>Become a Volunteer</option><option>Join a Learning Cohort</option><option>Contribute Research</option><option>Start a Campus Chapter</option><option>Become a Mentor</option><option>Partner With ASZ</option>
+            </select></div>
+          <div class="field"><label for="ei-area">Volunteer area <span class="hint">(optional)</span></label>
+            <select id="ei-area" name="volunteer_area">
+              <option value="">Not applicable</option>
+              <option>Community and leadership</option><option>Research and technical</option><option>Communications and publications</option><option>Partnerships and operations</option><option>Not sure yet</option>
+            </select></div>
+          <div class="field"><label for="ei-bg">Background</label>
+            <select id="ei-bg" name="background" required>
+              <option value="">Choose one</option>
+              <option>Student</option><option>Software developer or engineer</option><option>Data scientist or ML engineer</option><option>Cybersecurity</option><option>Researcher or academic</option><option>Law or policy</option><option>Economics or social science</option><option>Education</option><option>Communications or design</option><option>Other</option>
+            </select></div>
+          <div class="field"><label for="ei-loc">Town or institution <span class="hint">(optional)</span></label><input type="text" id="ei-loc" name="location" placeholder="e.g. Harare, Bulawayo, Gweru"></div>
+          <div class="field full"><label for="ei-time">Time you could give</label>
+            <select id="ei-time" name="availability" required>
+              <option value="">Choose one</option><option>1–2 hours a week</option><option>3–5 hours a week</option><option>More than 5 hours a week</option><option>Occasionally, for specific events</option>
+            </select></div>
+          <div class="field full"><label for="ei-msg">What draws you to AI safety? <span class="hint">(optional)</span></label><textarea id="ei-msg" name="message"></textarea></div>
+          <label class="check full" for="ei-ack"><input type="checkbox" id="ei-ack" name="acknowledged" value="Yes" required>I understand this is an expression of interest for volunteer or learning opportunities, not a job application.</label>
+        </div>
+        <div style="display:grid;gap:10px"><div><button class="btn btn-primary" type="submit">Register interest</button></div><p class="form-privacy">We use your details only to contact you about AI Safety Zimbabwe.</p></div>
+        <div class="form-result" hidden></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="sec" id="partner" style="padding-top:clamp(56px,8vw,96px)">
+    <div class="wrap split">
+      <div style="display:grid;gap:14px;align-content:start">
+        <span class="eyebrow">Partner with ASZ</span>
+        <h2>Institutions, funders and research organisations</h2>
+        <p class="muted">We are interested in working with universities, research institutions, technical communities, civil society, public institutions, funders and global and African AI safety organisations.</p>
+      </div>
+      <form class="form" id="partner-form" name="partner" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field" data-proto="partner" novalidate>
+        <input type="hidden" name="form-name" value="partner">
+        <p class="hp" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="form-grid">
+          <div class="field"><label for="pe-name">Your name</label><input type="text" id="pe-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="pe-email">Work email</label><input type="email" id="pe-email" name="email" autocomplete="email" required></div>
+          <div class="field"><label for="pe-org">Organisation</label><input type="text" id="pe-org" name="organisation" autocomplete="organization" required></div>
+          <div class="field"><label for="pe-type">Organisation type</label>
+            <select id="pe-type" name="organisation_type" required>
+              <option value="">Choose one</option><option>University or research institution</option><option>AI safety organisation</option><option>Technical community or innovation hub</option><option>Civil society organisation</option><option>Public institution</option><option>Funder or philanthropy</option><option>Other</option>
+            </select></div>
+          <div class="field full"><label for="pe-msg">What would you like to explore together?</label><textarea id="pe-msg" name="proposal" required></textarea></div>
+        </div>
+        <div style="display:grid;gap:10px"><div><button class="btn btn-primary" type="submit">Send enquiry</button></div><p class="form-privacy">We use your details only to contact you about AI Safety Zimbabwe.</p></div>
+        <div class="form-result" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section data-view="contact" hidden>
+  <div class="band">
+    <div class="wrap page-head">
+      <span class="eyebrow">Contact</span>
+      <h1 tabindex="-1">Get in touch</h1>
+      <p class="lede">Questions about programmes, volunteering, partnerships or media? Send us a message.</p>
+    </div>
+    <svg class="chev" aria-hidden="true"><rect width="100%" height="100%" fill="url(#chevp)"/></svg>
+  </div>
+  <div class="sec">
+    <div class="wrap split">
+      <div style="display:grid;gap:18px;align-content:start">
+        <span class="eyebrow">Contact details</span>
+        <h2>Public contact details</h2>
+        <dl class="contact-list">
+          <div><dt>Email</dt><dd><span class="copyable">operations@aisafetyzimbabwe.org</span></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://zw.linkedin.com/company/ai-safety-zimbabwe" target="_blank" rel="noopener">AI Safety Zimbabwe</a></dd></div>
+          <div><dt>Substack</dt><dd><a href="https://aisafetyzw.substack.com" target="_blank" rel="noopener">aisafetyzw.substack.com</a></dd></div>
+        </dl>
+        <p class="muted small">ASZ does not have a public office address.</p>
+        <p class="muted small">Based in Zimbabwe. Working with Southern Africa and the wider African AI safety ecosystem.</p>
+      </div>
+      <form class="form" id="contact-form" name="contact" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field" data-proto="contact" novalidate>
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hp" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="form-grid">
+          <div class="field"><label for="ct-name">Name</label><input type="text" id="ct-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="ct-email">Email</label><input type="email" id="ct-email" name="email" autocomplete="email" required></div>
+          <div class="field full"><label for="ct-topic">Topic</label>
+            <select id="ct-topic" name="topic" required>
+              <option value="">Choose a topic</option><option>General enquiry</option><option>Programmes and cohorts</option><option>Volunteering</option><option>Research and publications</option><option>Partnerships</option><option>Media</option>
+            </select></div>
+          <div class="field full"><label for="ct-msg">Message</label><textarea id="ct-msg" name="message" required></textarea></div>
+        </div>
+        <div style="display:grid;gap:10px"><div><button class="btn btn-primary" type="submit">Send message</button></div><p class="form-privacy">We use your details only to contact you about AI Safety Zimbabwe.</p></div>
+        <div class="form-result" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="band">
+  <svg class="chev" aria-hidden="true"><rect width="100%" height="100%" fill="url(#chevp)"/></svg>
+  <div class="wrap newsletter">
+    <div style="display:grid;gap:12px">
+      <span class="eyebrow">Newsletter</span>
+      <h2 style="color:var(--band-ink)">Follow ASZ as it takes shape</h2>
+      <p class="lede">Launch news, programme openings and new writing from the community. Occasional, never more than monthly.</p>
+    </div>
+    <div class="nl-form">
+      <div class="btn-row">
+        <a class="btn btn-primary arrow" href="https://aisafetyzw.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a>
+        <a class="btn btn-ghost" style="color:var(--band-ink)" href="https://zw.linkedin.com/company/ai-safety-zimbabwe" target="_blank" rel="noopener">Follow on LinkedIn</a>
+      </div>
+      <p class="form-privacy">Free. Occasional updates, never more than monthly. Unsubscribe any time.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="foot">
+      <div style="display:grid;gap:12px;align-content:start">
+        <h4>AI Safety Zimbabwe</h4>
+        <p>Building the community, knowledge and capabilities for Zimbabweans to understand, research and shape the safety of increasingly powerful AI systems.</p>
+        <p class="small">Our mark recalls Zimbabwe's granite balancing rocks. The chevron and coursed-stone patterns draw on the walls of Great Zimbabwe, the "houses of stone" that gave the country its name.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="#about">About</a></li><li><a href="#work">Our Work</a></li><li><a href="#programmes">Programmes</a></li><li><a href="#research">Research &amp; Insights</a></li></ul>
+      </div>
+      <div>
+        <h4>Take part</h4>
+        <ul><li><a href="/volunteer">Volunteer with us</a></li><li><a href="#get-involved">Get Involved</a></li><li><a href="#get-involved" data-pathway="Partner With ASZ">Partner with ASZ</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul><li><a href="https://zw.linkedin.com/company/ai-safety-zimbabwe" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://aisafetyzw.substack.com" target="_blank" rel="noopener">Substack</a></li><li><span>operations@aisafetyzimbabwe.org</span></li></ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 AI Safety Zimbabwe · An emerging public-interest initiative</span>
+      <span>Organisations named on this site as references or prospective collaborators are not sponsors or formal partners.</span>
+    </div>
+  </div>
+  <div class="wall" aria-hidden="true"></div>
+</footer>
+
+<script>
+/* ============================================================
+   CONTENT — edit these arrays to update the site.
+   Status keys: planned · preparation · development · proposed · open · ongoing · completed
+   ============================================================ */
+const STATUS = {planned:'Planned', preparation:'In preparation', development:'In development', proposed:'Proposed', open:'Applications open', ongoing:'Ongoing', completed:'Completed'};
+
+const ICONS = {
+  book:'<path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1v13c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z"/><path d="M12 6.5v13"/>',
+  graph:'<circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="10" cy="18" r="2.2"/><path d="M8.2 6.3l7.6 1.4M6.8 8.1l2.5 7.8M16.6 9.8l-5.2 6.6"/>',
+  scales:'<path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-3 6h6zM19 7l-3 6h6z"/>',
+  steps:'<path d="M3 20h5v-5h5v-5h5V4h3"/>',
+  people:'<circle cx="8" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3 2.4-5 5-5s5 2 5 5M14.5 20c0-2.4 1.3-4 3-4s3.5 1.6 3.5 4"/>',
+  doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>'
+};
+
+const PILLARS = [
+  {n:1, icon:'book', title:'AI Safety Education and Literacy', objective:'Make AI safety knowledge accessible to Zimbabwean audiences.',
+   label:'Activities under development', items:['Introductory AI safety learning cohorts','Facilitated study groups using established global curricula','Public lectures and webinars','AI safety reading groups','Introductory AI governance education','Accessible explanations of frontier AI risks','Zimbabwe-contextualised learning resources'],
+   flag:['Proposed flagship programme','ASZ AI Safety Foundations: alignment, catastrophic risks, misuse, technical safety, governance and responsible deployment.']},
+  {n:2, icon:'graph', title:'AI Safety Research and Technical Development', objective:'Build Zimbabwean capacity to take part in technical AI safety research.',
+   label:'Potential research areas', items:['AI alignment','Model evaluations','AI control and monitoring','Interpretability','Adversarial robustness','AI red teaming','Agentic AI safety','Dangerous capability evaluations','Model misuse risks','Technical AI governance','Context-specific evaluation and benchmarking'],
+   flag:['Proposed initiative','Zimbabwe AI Safety Technical Research Community, for developers, AI engineers, data scientists, ML researchers and students.']},
+  {n:3, icon:'scales', title:'AI Governance, Policy and Institutional Safety', objective:'Support informed discussion and research on AI governance and institutional preparedness.',
+   label:'Areas of interest', items:['Frontier AI governance','AI risk assessment','Institutional AI governance','AI safety policy research','International AI governance developments',"AI safety implications of Zimbabwe's National AI Strategy",'Public-sector AI governance','Organisational accountability','Governance of high-risk AI systems','International cooperation on AI safety'],
+   flag:['Our role','ASZ contributes research, public education and policy discussion. It does not act as a regulator or certification authority.']},
+  {n:4, icon:'steps', title:'Fellowships and Research Training', objective:'Develop structured pathways for Zimbabweans to enter AI safety research and governance.',
+   label:'Potential future tracks', items:['AI Safety Foundations','Technical AI Safety','Frontier AI Governance','AI Safety Research Methods','AI Safety Research Fellowship','Advanced Alignment Reading Groups'],
+   flag:['In preparation','AI Safety Atlas Fellowship: an eight-week programme using the AI Safety Atlas curriculum. Collaboration with ENAIS is under discussion.']},
+  {n:5, icon:'people', title:'University Chapters and Community Building', objective:'Establish a distributed network of AI safety learners, researchers and organisers across Zimbabwe.',
+   label:'Possible activities', items:['Student-led AI safety clubs','University reading groups','Campus workshops','AI safety seminars','Research mentorship','Student writing and publishing opportunities','Technical project groups','Inter-university collaborations'],
+   flag:['Proposed initiative','ASZ Campus Chapters: student-led, with ASZ providing resources, coordination, mentorship and links to wider AI safety networks.']},
+  {n:6, icon:'doc', title:'Publications, Public Engagement and Knowledge Sharing', objective:'Develop a visible Zimbabwean voice in AI safety research and public discourse.',
+   label:'Planned formats', items:['Research reflections','AI safety explainers','Policy commentaries','Technical project reports','Fellowship reflections','Student research articles','Interviews with researchers and practitioners','Reviews of international AI safety research','Zimbabwe-specific AI safety analysis'],
+   flag:['Proposed platform','ASZ Substack, linked from this site.']}
+];
+
+const PROGRAMMES = [
+  {name:'AI Safety Foundations', desc:'Facilitated introductory learning cohorts covering alignment, catastrophic risks, misuse, technical safety, governance and responsible deployment.', status:'planned', pillar:1, featured:true},
+  {name:'AI Safety Atlas Fellowship', desc:'Eight-week structured learning and discussion programme using the AI Safety Atlas curriculum, including facilitator preparation. Collaboration with the European Network for AI Safety (ENAIS) is under discussion. Dates and registration to be confirmed.', status:'preparation', pillar:4, featured:true},
+  {name:'Technical AI Safety Community', desc:'Technical learning, experiments and research collaboration for developers, engineers, data scientists and students.', status:'planned', pillar:2, featured:true},
+  {name:'ASZ Campus Chapters', desc:'Student-led AI safety communities at universities and colleges, supported with resources, coordination and mentorship.', status:'proposed', pillar:5},
+  {name:'AI Safety Zimbabwe Publications', desc:'Articles, explainers and research reflections from ASZ and its community.', status:'development', pillar:6},
+  {name:'Zimbabwe AI Safety Research Curriculum', desc:'Contextualised training and research pathways for Zimbabwean learners and researchers.', status:'development', pillar:4},
+  {name:'AI Safety Research Projects', desc:'Small technical experiments and collaborative investigations.', status:'proposed', pillar:2}
+];
+
+/* Team profiles are not published yet. When the team confirms names, roles and bios,
+   ask for a team section to be added back. */
+
+const COLLAB = {name:'European Network for AI Safety (ENAIS)', note:'Collaboration under discussion around an eight-week AI Safety Atlas fellowship, including facilitator preparation and participant development. Arrangements are being confirmed.'};
+const ORGS = ['BlueDot Impact','AI Safety Atlas / CeSIA','AI Safety Nigeria','AI Safety South Africa','Effective Altruism South Africa','Apart Research','Center for AI Safety','Alignment Research Center','AISafety.com resources'];
+
+const EVENTS = [
+  {when:'4 December 2026 · Harare', title:'Public Lecture 01: Rogue AI agents, hype or real risk?', desc:'Our first public lecture, with The AI Collective Harare: AI beyond ChatGPT, how AI agents work and go wrong, real incidents versus hype, and why it matters for Zimbabwe.', status:'completed', url:'https://youtu.be/C8iYH2GA5vA', cta:'Watch on YouTube'},
+  {when:'Timing to be confirmed', title:'AI Safety Foundations: first public cohort', desc:'Our Foundations course, opened to the public after our volunteers complete it in January. Register your interest to hear when applications open.', status:'planned', url:'/cohort', cta:'Register interest'}
+];
+
+const PROJECTS = [
+  {name:'Language safety in Shona and Ndebele', area:'Technical AI safety', desc:"How well do AI chatbots keep people safe when they are used in Zimbabwe's own languages?"},
+  {name:'Zimbabwe AI landscape survey', area:'Governance and policy', desc:'How organisations in Zimbabwe are using AI, the risks they see and the safeguards they have.'},
+  {name:'AI strategy into practice', area:'Governance and policy', desc:"Practical tools to help organisations put the values of Zimbabwe's National AI Strategy into practice."},
+  {name:'AI and information integrity', area:'Public education', desc:'Helping people in Zimbabwe recognise and respond to deepfakes and AI-generated misinformation.'},
+  {name:'Agent testing lab', area:'Technical AI safety · Cyber', desc:'How safely AI assistants behave in everyday local situations, tested only in our own safe environment.'},
+  {name:'Foundations curriculum', area:'Training', desc:'An open, beginner-friendly introduction to AI safety, rooted in African and Zimbabwean contexts.'}
+];
+
+const ROADMAP = [
+  {ph:'Phase 1', state:'Done', title:'Establishing our presence', when:'November to December 2026', items:['Launched the ASZ website and Substack','Published our founding note','Held our first public lecture in Harare','Recruited a volunteer team of about 70 people in 19 countries','Launched six volunteer project teams']},
+  {ph:'Phase 2', state:'Under way', title:'Learning and building', when:'January to March 2027', items:['Foundations course in AI safety for every volunteer','Six projects underway','First campus chapters','Building partnerships and seeking funding']},
+  {ph:'Phase 3', state:'Planned', title:'Sharing our work', when:'April to June 2027', items:['Publish our first project outputs','Open our Foundations course to the public','Grow our campus network','Launch outputs with partners']},
+  {ph:'Phase 4', state:'Planned', title:'Growing sustainably', when:'From mid-2027', items:['Repeatable training and research programmes','Long-term partners and funders','Strong governance and operations','Share our model with other countries']}
+];
+
+const COMMUNITY = [
+  {title:'Technical community', desc:'Developers, engineers and researchers learning together through evaluations, experiments and research collaboration.', status:'planned'},
+  {title:'Student chapters', desc:'Student-led AI safety clubs and reading groups at universities and colleges, supported by ASZ.', status:'proposed'},
+  {title:'Reading groups', desc:'Facilitated discussion of established AI safety curricula and current research.', status:'planned'},
+  {title:'Fellowship community', desc:'A cohort community around the AI Safety Atlas Fellowship and future tracks.', status:'preparation'},
+  {title:'Mentorship', desc:'Connecting new entrants with experienced researchers and practitioners in AI safety and governance.', status:'planned'},
+  {title:'Volunteers', desc:'Coordinators, writers, facilitators and organisers helping build ASZ from the ground up. Recruiting now.', status:'development'}
+];
+
+const PATHWAYS = [
+  {title:'Become a Volunteer', desc:'Join our team: operations, engineering, language review, partnerships, writing and more. Rolling applications.', cta:'Apply to volunteer', href:'/volunteer'},
+  {title:'Join a Learning Cohort', desc:'Be notified when AI Safety Foundations opens for applications.', cta:'Register interest', href:'/cohort'},
+  {title:'Contribute Research', desc:'Write explainers, policy commentary or technical reports, or join small research projects.', cta:'Offer to contribute'},
+  {title:'Start a Campus Chapter', desc:'Organise an AI safety club or reading group at your university or college.', cta:'Start a conversation'},
+  {title:'Become a Mentor', desc:'Support new researchers in technical AI safety, governance or research methods.', cta:'Offer mentorship'},
+  {title:'Partner With ASZ', desc:'Universities, research organisations, civil society, public institutions and funders.', cta:'Make an enquiry', target:'partner'}
+];
+
+const RESEARCH_CATS = ['AI Safety Foundations','Technical AI Safety','AI Governance and Policy','Frontier AI Risks','AI Safety in Africa','Zimbabwe AI Strategy','Research Projects','Community Publications'];
+/* Add real publications here once published, e.g.
+   {title:'…', category:'Technical AI Safety', author:'…', date:'2026-12-01', url:'https://…', summary:'…'} */
+const PUBLICATIONS = [
+  {title:'Rogue AI agents: hype or real risk? (Public Lecture 01)', category:'Frontier AI Risks', author:'AI Safety Zimbabwe', date:'December 2026',
+   url:'https://youtu.be/C8iYH2GA5vA', image:'/assets/asz-illo-granite-network.svg', cta:'Watch on YouTube',
+   summary:'Our first public lecture, recorded in Harare: how AI agents work, how they go wrong, and why it matters for Zimbabwe.'},
+  {title:'Why we are building AI Safety Zimbabwe', category:'AI Safety in Africa', author:'AI Safety Zimbabwe', date:'November 2026',
+   url:'https://aisafetyzw.substack.com/p/why-we-are-building-ai-safety-zimbabwe', image:'/assets/asz-illo-kopje.svg',
+   summary:'A founding note on balance, capability, and who gets to shape the future of AI.'}
+];
+
+/* ============================================================
+   RENDERING
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pill = s => `<span class="pill s-${s}">${STATUS[s]}</span>`;
+const initials = n => n.split(' ').map(w=>w[0]).slice(0,2).join('');
+
+function pillarCard(p, expanded){
+  return `<article class="card pillar">
+    <div class="pillar-top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[p.icon]}</svg></span><span class="num">Pillar ${p.n}</span></div>
+    <h3>${esc(p.title)}</h3>
+    <p>${esc(p.objective)}</p>
+    ${expanded ? `<details><summary>${esc(p.label)}</summary><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+      <div class="flag"><b>${esc(p.flag[0])}</b>${esc(p.flag[1])}</div></details>` : ''}
+  </article>`;
+}
+$('#home-pillars').innerHTML = PILLARS.map(p=>pillarCard(p,false)).join('');
+$('#about-pillars').innerHTML = PILLARS.map(p=>pillarCard(p,false)).join('');
+$('#work-pillars').innerHTML = PILLARS.map(p=>pillarCard(p,true)).join('');
+
+$('#home-programmes').innerHTML = PROGRAMMES.filter(p=>p.featured).map(p=>`
+  <article class="card prog-card">${pill(p.status)}<h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><span class="meta">Pillar ${p.pillar} · ${esc(PILLARS[p.pillar-1].title)}</span></article>`).join('');
+
+const usedStatuses = [...new Set(PROGRAMMES.map(p=>p.status))];
+$('#legend').innerHTML = Object.keys(STATUS).map(pill).join('');
+let progFilter = 'all';
+function renderProgs(){
+  const list = PROGRAMMES.filter(p => progFilter==='all' || p.status===progFilter);
+  $('#prog-list').innerHTML = list.map(p=>`
+    <div class="dir-row"><div><h3>${esc(p.name)}</h3><div class="meta">Pillar ${p.pillar} · ${esc(PILLARS[p.pillar-1].title)}</div></div>
+    <p>${esc(p.desc)}</p><div class="st">${pill(p.status)}</div></div>`).join('');
+  document.querySelectorAll('#prog-filters .chip').forEach(c=>c.setAttribute('aria-pressed', c.dataset.f===progFilter));
+}
+$('#prog-filters').innerHTML = [['all','All programmes'], ...usedStatuses.map(s=>[s,STATUS[s]])]
+  .map(([k,l])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="false">${l}</button>`).join('');
+$('#prog-filters').addEventListener('click', e=>{const b=e.target.closest('.chip'); if(!b) return; progFilter=b.dataset.f; renderProgs();});
+renderProgs();
+
+
+document.querySelectorAll('.partners-block').forEach(el=>el.innerHTML = `
+  <article class="card"><span class="pill s-preparation" style="align-self:flex-start">Under discussion</span><h3>${esc(COLLAB.name)}</h3><p class="muted">${esc(COLLAB.note)}</p></article>
+  <div style="display:grid;gap:16px;align-content:start">
+    <span class="eyebrow">Organisations and learning ecosystems we learn from</span>
+    <ul class="org-list">${ORGS.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>
+    <p class="muted small">Listing an organisation here as a learning reference or prospective collaborator does not imply a formal partnership, endorsement or funding.</p>
+    <div><a class="btn btn-quiet arrow" href="#get-involved" data-pathway="Partner With ASZ">Partner with ASZ</a></div>
+  </div>`);
+
+document.querySelectorAll('.events-list').forEach(el=>el.innerHTML = EVENTS.map(e=>`
+  <div class="event"><span class="when">${esc(e.when)}</span><div><h3 style="font-size:1.08rem">${esc(e.title)}</h3><p>${esc(e.desc)}</p>${e.url?`<a class="btn btn-quiet arrow" style="margin-top:8px" href="${esc(e.url)}"${e.url.startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(e.cta)}</a>`:''}</div>${pill(e.status)}</div>`).join(''));
+
+document.querySelectorAll('.projects-list').forEach(el=>el.innerHTML = PROJECTS.map(p=>`
+  <article class="card prog-card">${pill('ongoing')}<span class="eyebrow">${esc(p.area)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p></article>`).join(''));
+
+$('#roadmap').innerHTML = ROADMAP.map(r=>`<div><span class="ph">${r.ph} · ${esc(r.state)}</span><h3>${esc(r.title)}</h3><span class="when">${esc(r.when)}</span><ul>${r.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+
+$('#community-grid').innerHTML = COMMUNITY.map(c=>`<article class="card">${pill(c.status).replace('class="pill','style="align-self:flex-start" class="pill')}<h3>${esc(c.title)}</h3><p class="muted" style="font-size:.95rem">${esc(c.desc)}</p></article>`).join('');
+
+$('#pathways').innerHTML = PATHWAYS.map(p=>`<article class="card pathway"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
+  ${p.href ? `<a class="btn btn-primary arrow" href="${esc(p.href)}">${esc(p.cta)}</a>` : `<button class="btn btn-quiet arrow" type="button" data-pathway="${esc(p.title)}" data-target="${p.target||'interest'}">${esc(p.cta)}</button>`}</article>`).join('');
+
+/* Research */
+function pubCard(p){
+  return `<article class="card"><img src="${esc(p.image || '/assets/asz-illo-granite-network.svg')}" alt="" loading="lazy" style="width:100%;height:auto;aspect-ratio:8/3;object-fit:cover;border-radius:8px"><span class="eyebrow">${esc(p.category)}</span><h3>${esc(p.title)}</h3><p class="muted">${esc(p.summary)}</p><span class="small muted">${esc(p.author)} · ${esc(p.date)}</span><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.cta || 'Read on Substack')}</a></article>`;
+}
+function feedHTML(cat){
+  const list = PUBLICATIONS.filter(p => !cat || cat==='all' || p.category===cat);
+  if(list.length) return `<div class="grid-3">${list.map(pubCard).join('')}</div>`;
+  const where = (!cat || cat==='all') ? '' : ` in ${esc(cat)}`;
+  return `<div class="empty"><span class="pill s-development">In development</span><h3>No publications yet${where}</h3>
+    <p>ASZ's first explainers, policy commentaries and research reflections are in preparation. New pieces will appear here as they are published.</p>
+    <a class="btn btn-quiet arrow" href="#get-involved" data-pathway="Contribute Research">Write for ASZ</a></div>`;
+}
+let resCat = 'all';
+$('#research-filters').innerHTML = [['all','All categories'], ...RESEARCH_CATS.map(c=>[c,c])].map(([k,l])=>`<button class="chip" type="button" data-f="${esc(k)}" aria-pressed="false">${esc(l)}</button>`).join('');
+function renderResearch(){
+  $('#research-feed').innerHTML = feedHTML(resCat);
+  document.querySelectorAll('#research-filters .chip').forEach(c=>c.setAttribute('aria-pressed', c.dataset.f===resCat));
+}
+$('#research-filters').addEventListener('click', e=>{const b=e.target.closest('.chip'); if(!b) return; resCat=b.dataset.f; renderResearch();});
+renderResearch();
+document.querySelector('.home-feed').innerHTML = feedHTML('all');
+
+/* ============================================================
+   ROUTING (hash views)
+   ============================================================ */
+const VIEWS = ['home','about','work','programmes','research','community','get-involved','contact'];
+let firstRoute = true, pendingPathway = null;
+function route(){
+  let v = (location.hash||'').slice(1);
+  if(!VIEWS.includes(v)) v = 'home';
+  document.querySelectorAll('[data-view]').forEach(s => s.hidden = s.dataset.view !== v);
+  document.querySelectorAll('.nav a').forEach(a => a.getAttribute('href')==='#'+v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  closeMenu();
+  if(pendingPathway){ applyPathway(pendingPathway); pendingPathway = null; return; }
+  window.scrollTo(0,0);
+  if(!firstRoute){ const h = document.querySelector(`[data-view="${v}"] h1`); if(h) h.focus({preventScroll:true}); }
+  firstRoute = false;
+}
+window.addEventListener('hashchange', route);
+
+function applyPathway(info){
+  const target = info.target==='partner' ? $('#partner') : $('#interest-form');
+  if(info.target!=='partner'){ const sel=$('#ei-path'); if(sel && info.name) sel.value = info.name; }
+  requestAnimationFrame(()=>{ target.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'});
+    const f = target.matches('form') ? target.querySelector('input') : target.querySelector('input'); if(f) f.focus({preventScroll:true}); });
+}
+document.addEventListener('click', e=>{
+  const el = e.target.closest('[data-pathway]'); if(!el) return;
+  const name = el.dataset.pathway;
+  const info = {name, target: el.dataset.target || (name==='Partner With ASZ' ? 'partner' : 'interest')};
+  if(location.hash === '#get-involved'){ e.preventDefault(); applyPathway(info); }
+  else { e.preventDefault(); pendingPathway = info; location.hash = 'get-involved'; }
+});
+
+/* Mobile menu */
+const menuBtn = $('#menu-btn'), nav = $('#site-nav');
+function closeMenu(){ nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+menuBtn.addEventListener('click', ()=>{ const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeMenu(); });
+
+/* ============================================================
+   FORMS — submitted to Netlify Forms (see README for setup).
+   ============================================================ */
+const FORM_DONE = {
+  interest:{h:'Thank you. Your interest is registered.', p:"We'll contact you by email as cohorts, campus chapters and volunteer roles open."},
+  partner:{h:'Thank you. Your enquiry has been sent.', p:'A member of the founding team will reply by email.'},
+  contact:{h:'Thank you. Your message has been sent.', p:"We'll reply by email."},
+  newsletter:{h:"You're on the list.", p:"We'll email you when the first issue goes out."}
+};
+document.querySelectorAll('form[data-proto]').forEach(form=>{
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    const out = form.querySelector('.form-result');
+    const btn = form.querySelector('button[type=submit]');
+    const label = btn.textContent;
+    const kind = form.dataset.proto;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
+                body:new URLSearchParams(new FormData(form)).toString()})
+      .then(r=>{
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        out.className = 'form-result ok';
+        out.innerHTML = `<h4>${FORM_DONE[kind].h}</h4><p>${FORM_DONE[kind].p}</p>`;
+        form.reset();
+      })
+      .catch(()=>{
+        out.className = 'form-result err';
+        out.innerHTML = "<h4>That didn't go through.</h4><p>Nothing was sent. Please check your connection and try again in a moment.</p>";
+      })
+      .finally(()=>{
+        out.hidden = false; out.setAttribute('role','status');
+        btn.disabled = false; btn.textContent = label;
+      });
+  });
+});
+
+/* ============================================================
+   HERO NETWORK MOTIF
+   ============================================================ */
+(function(){
+  const c = $('#net'); if(!c) return;
+  const ctx = c.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w=0,h=0,nodes=[],col={};
+  let seed = 7; const rnd = ()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+  function readColors(){ const cs=getComputedStyle(document.documentElement); col={teal:cs.getPropertyValue('--teal').trim(),gold:cs.getPropertyValue('--gold').trim(),ink:cs.getPropertyValue('--band-ink').trim()}; }
+  function size(){
+    const r = c.getBoundingClientRect(); if(!r.width) return;
+    const d = Math.min(window.devicePixelRatio||1, 2);
+    c.width = r.width*d; c.height = r.height*d; ctx.setTransform(d,0,0,d,0,0);
+    const first = !w; w=r.width; h=r.height;
+    if(first){ const n = Math.round(Math.max(22, Math.min(52, w*h/7000)));
+      nodes = Array.from({length:n},(_,i)=>({x:rnd()*w,y:rnd()*h*0.78,vx:(rnd()-.5)*.25,vy:(rnd()-.5)*.25,r:i%7===0?3.2:1.9,g:i%7===0})); }
+    draw();
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    const max = Math.min(130, w/3.2);
+    for(let i=0;i<nodes.length;i++) for(let j=i+1;j<nodes.length;j++){
+      const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<max){ ctx.globalAlpha=(1-d/max)*.55; ctx.strokeStyle=(a.g||b.g)?col.gold:col.teal; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+    }
+    for(const n of nodes){ ctx.globalAlpha=n.g?1:.9; ctx.fillStyle=n.g?col.gold:col.ink; ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,Math.PI*2); ctx.fill(); }
+    ctx.globalAlpha=1;
+  }
+  function step(){
+    if(!document.hidden && c.offsetParent !== null){
+      for(const n of nodes){ n.x+=n.vx; n.y+=n.vy; if(n.x<0||n.x>w) n.vx*=-1; if(n.y<0||n.y>h*0.8) n.vy*=-1; }
+      draw();
+    }
+    requestAnimationFrame(step);
+  }
+  readColors(); size();
+  if('ResizeObserver' in window) new ResizeObserver(size).observe(c); else window.addEventListener('resize', size);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', ()=>{readColors();draw();});
+  new MutationObserver(()=>{readColors();draw();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  if(!reduce) requestAnimationFrame(step);
+})();
+
+route();
+</script>
+<noscript><p style="padding:16px;text-align:center">This site needs JavaScript to switch between pages. You can still read the home page above.</p></noscript>
+</body>
+</html>
